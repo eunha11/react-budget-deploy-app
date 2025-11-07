@@ -1,23 +1,32 @@
-import logo from './logo.svg';
-import './App.css';
+import logo from './logo.svg';import './App.css';
+import { useEffect, useState, useSyncExternalStore } from 'react';
+import { useFormState } from 'react-dom';
+import A from './components/A';
+import B from './components/B';
 
 function App() {
+  const [value, setValue] = useState("");
+  const [posts, setPosts] = useState([]);
+
+  
+
+  useEffect(()=>{
+    fetch("https://jsonplaceholder.typicode.com/posts")
+    .then(respose => respose.json())
+    .then(posts => setPosts(posts));
+  }, []);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div style={{padding:"1rem"}}>
+      <input 
+        value={value}
+        onChange={e=> setValue(e.target.value)}/>
+      <div style={{display:'flex'}}>
+        
+        <A message={value} posts={posts} />
+        <B message={value} posts={posts} />
+        
+      </div>
     </div>
   );
 }
